@@ -538,6 +538,14 @@ symmetric with the dest→source write boundary (see architecture §7).
 - **Depends on:** adapter, secrets, source, state, paths, iox.
 - **Files:** `pipeline.go`, `writer.go`, `state_apply.go`, `report.go`.
 
+### `internal/filemode`
+Compares destination permissions consistently for CLI drift detection and the
+render writer: all nine permission bits on Unix, or the owner-write bit that
+Go uses for the read-only attribute on Windows. It does not compare NTFS ACLs.
+- **Key:** `Equal(actual, desired)`.
+- **Files:** `mode.go`.
+
+
 ### `internal/capture`
 The single dest→source write-back path: re-references secrets, preserves
 source-only fields, writes via `source.Write*`. Used by `import` and reconcile.
