@@ -35,6 +35,18 @@ func TestWriterHostPermissionConvergence(t *testing.T) {
 		if err := w.Write(op, content); err != nil {
 			t.Fatal(err)
 		}
+		if dry && runtime.GOOS != "windows" {
+			if !w.WouldChange()[dest] {
+				t.Fatal("Unix preview must report the permission change")
+			}
+			info, err := os.Stat(dest)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := info.Mode().Perm(); got != 0o666 {
+				t.Fatalf("Unix preview changed permissions: got %#o, want 0o666", got)
+			}
+		}
 		if runtime.GOOS == "windows" && !w.Unchanged()[dest] {
 			t.Fatal("Windows equivalent permissions must be unchanged")
 		}

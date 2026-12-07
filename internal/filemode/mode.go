@@ -6,7 +6,7 @@ import (
 	"runtime"
 )
 
-// Equal reports whether chmod can distinguish actual from desired permissions.
+// Equal reports whether actual and desired permissions are equivalent for host chmod.
 // Windows chmod only honors the owner-write bit (the read-only attribute).
 // Unix compares all nine permission bits, including execute and group/other bits.
 func Equal(actual, desired os.FileMode) bool {
