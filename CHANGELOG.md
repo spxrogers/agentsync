@@ -102,6 +102,9 @@ source layout, CLI surface, and state schema are stabilizing but may still chang
 
 ### Fixed
 
+- **Windows file permissions.** Drift detection and apply now compare the writable
+  state on Windows, avoiding spurious changes when Go reports equivalent POSIX
+  modes while still correcting a mismatched read-only attribute.
 - **`brew install`/`brew upgrade agentsync` no longer prints Homebrew 7.0
   deprecation warnings.** The generated cask passed `verified:` to its `url`
   lines and stripped the macOS quarantine flag in a Ruby `postflight do` block.

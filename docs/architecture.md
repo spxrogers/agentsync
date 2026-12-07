@@ -1100,7 +1100,10 @@ re-partitions whole-file rows ahead of key rows, and both `status` and `explain`
 fold permission drift into the class of a content-clean whole file — measured
 against `op.Mode`, the mode the next apply chmods to, which is the same question
 `diff`'s `mode` hunk asks (`planItem.opModeDrifted`, one predicate behind all
-three, so they cannot disagree). `reconcile` still ignores mode entirely; that gap is
+three, so they cannot disagree). Apply and these comparisons use the same host
+permission semantics: Unix compares the nine permission bits; Windows compares
+the owner-write bit that Go maps to the read-only attribute. This is not NTFS
+ACL comparison. `reconcile` still ignores mode entirely; that gap is
 #245. `diff` masks and compares text, `reconcile` dedupes the orphans the walk
 already excluded (a path any enabled agent still renders), `explain` groups by owner.
 
